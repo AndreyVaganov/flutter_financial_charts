@@ -1,51 +1,50 @@
 import '../core/enums/mismatch_direction.dart';
-
+import '../core/search/directional_search.dart';
 import 'i_data_source.dart';
 import 'models/internal_series_item.dart';
+import 'models/internal_series_item_key_selector.dart';
 
 /// Хранилище нормализованных точек одной серии.
 /// Элементы упорядочены по возрастанию логического индекса.
 class SeriesDataStore implements IDataSource {
-  @override
-  bool contains(int logicalIndex) {
-    // TODO: implement contains
-    throw UnimplementedError();
-  }
+  List<InternalSeriesItem> _items = <InternalSeriesItem>[];
+
+  static final _search = DirectionalSearch<InternalSeriesItem>(
+    const InternalSeriesItemKeySelector(),
+  );
 
   @override
-  InternalSeriesItem? first() {
-    // TODO: implement first
-    throw UnimplementedError();
-  }
+  bool get isEmpty => _items.isEmpty;
 
   @override
-  // TODO: implement isEmpty
-  bool get isEmpty => throw UnimplementedError();
+  int get size => _items.length;
 
   @override
-  InternalSeriesItem? last() {
-    // TODO: implement last
-    throw UnimplementedError();
+  InternalSeriesItem? first() => _items.isEmpty ? null : _items.first;
+
+  @override
+  InternalSeriesItem? last() => _items.isEmpty ? null : _items.last;
+
+  @override
+  InternalSeriesItem? valueAt(int index) {
+    if (index < 0 || index >= _items.length) return null;
+    return _items[index];
   }
 
   @override
   InternalSeriesItem? search(int logicalIndex, MismatchDirection direction) {
-    // TODO: implement search
-    throw UnimplementedError();
+    final pos = _search.indexOf(_items, logicalIndex, direction);
+    return pos == null ? null : _items[pos];
   }
+
+  @override
+  bool contains(int logicalIndex) =>
+      search(logicalIndex, MismatchDirection.none) != null;
 
   @override
   void setItems(List<InternalSeriesItem> items) {
-    // TODO: implement setItems
+    _items = items;
   }
 
-  @override
-  // TODO: implement size
-  int get size => throw UnimplementedError();
-
-  @override
-  InternalSeriesItem? valueAt(int index) {
-    // TODO: implement valueAt
-    throw UnimplementedError();
-  }
+  List<InternalSeriesItem> get items => _items;
 }
