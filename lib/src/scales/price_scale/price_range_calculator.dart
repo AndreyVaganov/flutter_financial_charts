@@ -2,6 +2,7 @@ import '../../core/models/price_range.dart';
 import '../../core/models/range.dart';
 import 'i_price_range_source.dart';
 
+/// Вычисляет объединённый ценовой диапазон по набору источников.
 class PriceRangeCalculator {
   const PriceRangeCalculator();
 
@@ -11,6 +12,12 @@ class PriceRangeCalculator {
     Iterable<IPriceRangeSource> sources,
     Range<int>? visibleRange,
   ) {
-    return null;
+    IPriceRange? merged;
+    for (final source in sources) {
+      final range = source.priceRangeForRange(visibleRange);
+      if (range == null) continue;
+      merged = merged == null ? range : merged.merge(range);
+    }
+    return merged;
   }
 }
