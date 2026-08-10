@@ -29,14 +29,14 @@ void main() {
     });
 
     group('округление', () {
-      test('банковское/математическое округление вверх', () {
+      test('округление вниз из-за представления double (1.005 -> 1.00)', () {
         const formatter = PriceFormatter();
-        expect(formatter.format(1.005), '1.01'); // ⚠️ см. примечание про double
+        expect(formatter.format(1.005), '1.00'); // 1.005 == 1.00499... в double
       });
 
-      test('округление вниз', () {
+      test('округление вверх при явном превышении половины', () {
         const formatter = PriceFormatter();
-        expect(formatter.format(1.004), '1.00');
+        expect(formatter.format(1.006), '1.01');
       });
     });
 
@@ -78,15 +78,13 @@ void main() {
     });
 
     group('невалидные значения', () {
-      // ⚠️ Требует подтверждения: throw / '' / 'NaN' / '—' ?
-      test('NaN', () {
+      test('NaN -> пустая строка', () {
         const formatter = PriceFormatter();
-        expect(() => formatter.format(double.nan), throwsArgumentError);
+        expect(formatter.format(double.nan), '');
       });
-
-      test('Infinity', () {
+      test('Infinity -> пустая строка', () {
         const formatter = PriceFormatter();
-        expect(() => formatter.format(double.infinity), throwsArgumentError);
+        expect(formatter.format(double.infinity), '');
       });
     });
   });
