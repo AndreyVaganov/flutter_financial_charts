@@ -4,7 +4,7 @@ import '../../core/enums/price_scale_mode.dart';
 import '../../core/formatters/i_price_formatter.dart';
 import '../../core/models/range.dart';
 import '../../series/i_series.dart';
-import '../../series/options/price_scale_options.dart';
+import 'price_scale_options.dart';
 
 abstract class IPriceScale {
   String get id;

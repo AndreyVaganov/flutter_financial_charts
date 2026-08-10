@@ -4,8 +4,8 @@ import '../../core/models/bar_price.dart';
 import '../../core/models/price_range.dart';
 import '../../core/models/range.dart';
 import '../../series/i_series.dart';
-import '../../series/options/price_scale_options.dart';
 import 'i_price_scale.dart';
+import 'price_scale_options.dart';
 
 class PriceScale implements IPriceScale {
   @override
