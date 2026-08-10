@@ -20,10 +20,36 @@ class PriceScaleState {
   bool get isAutoScale => _options.autoScale && !_manualMode;
   bool get needsRecalculation => _invalidated;
 
-  set height(double value) {}
-  void setPriceRange(IPriceRange? range) {}
-  void enterManualMode() {}
-  void exitManualMode() {}
-  void invalidate() {}
-  void applyOptions(PriceScaleOptions options) {}
+  /// Смена высоты меняет геометрию шкалы — требуется пересчёт диапазона.
+  set height(double value) {
+    _height = value;
+    invalidate();
+  }
+
+  /// Устанавливает актуальный диапазон цен: считаем его свежим,
+  /// поэтому снимаем флаг пересчёта.
+  void setPriceRange(IPriceRange? range) {
+    _priceRange = range;
+    _invalidated = false;
+  }
+
+  void enterManualMode() => _manualMode = true;
+
+  /// Возврат в авто-режим: диапазон нужно пересчитать заново.
+  void exitManualMode() {
+    _manualMode = false;
+    invalidate();
+  }
+
+  void invalidate() => _invalidated = true;
+
+  /// Применяет новые опции. Если пользователь заново включил autoScale,
+  /// ручной сдвиг отменяется. Смена опций всегда требует пересчёта.
+  void applyOptions(PriceScaleOptions options) {
+    _options = options;
+    if (options.autoScale) {
+      _manualMode = false;
+    }
+    invalidate();
+  }
 }
