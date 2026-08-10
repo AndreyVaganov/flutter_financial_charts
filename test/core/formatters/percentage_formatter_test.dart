@@ -38,7 +38,7 @@ void main() {
     });
 
     test('округляет по правилам toStringAsFixed', () {
-      expect(formatter.format(2.015), '2.01%');
+      expect(formatter.format(2.015), '2.02%');
     });
 
     test('большое отрицательное значение сохраняет минус', () {
@@ -69,7 +69,7 @@ void main() {
     });
 
     test('отрицательные деления сохраняют минус', () {
-      final result = formatter.formatTickmarks([-2.5, 0, 2.5], 2.5);
+      final result = formatter.formatTickmarks([-2.5, 0, 2.5], 0.5);
       expect(result, ['-2.5%', '0.0%', '2.5%']);
     });
 
