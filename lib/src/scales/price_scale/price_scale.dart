@@ -6,11 +6,15 @@ import '../../core/models/range.dart';
 import '../../series/i_series.dart';
 import 'i_price_scale.dart';
 import 'price_scale_options.dart';
+import 'price_scale_sources.dart';
+import 'price_scale_state.dart';
 
 class PriceScale implements IPriceScale {
   @override
-  // TODO: implement id
-  String get id => throw UnimplementedError();
+  String get id => "";
+
+  // final PriceScaleState _state;
+  // final PriceScaleSources _sources;
 
   @override
   double get height => 0;
@@ -19,29 +23,8 @@ class PriceScale implements IPriceScale {
   set height(double value) {}
 
   @override
-  void addSource(ISeries source) {
-    // TODO: implement addSource
-  }
-
-  @override
-  void applyOptions(PriceScaleOptions options) {
-    // TODO: implement applyOptions
-  }
-
-  @override
-  double coordinateToPrice(double coordinate, BarPrice firstValue) {
-    // TODO: implement coordinateToPrice
-    throw UnimplementedError();
-  }
-
-  @override
   // TODO: implement formatter
   IPriceFormatter get formatter => throw UnimplementedError();
-
-  @override
-  void invalidate() {
-    // TODO: implement invalidate
-  }
 
   @override
   // TODO: implement isAutoScale
@@ -62,6 +45,22 @@ class PriceScale implements IPriceScale {
   @override
   // TODO: implement priceRange
   IPriceRange? get priceRange => throw UnimplementedError();
+
+  @override
+  void addSource(ISeries source) {
+    // TODO: implement addSource
+  }
+
+  @override
+  void applyOptions(PriceScaleOptions options) {
+    // TODO: implement applyOptions
+  }
+
+  @override
+  double coordinateToPrice(double coordinate, BarPrice firstValue) {
+    // TODO: implement coordinateToPrice
+    throw UnimplementedError();
+  }
 
   @override
   double priceToCoordinate(double price, BarPrice firstValue) {
@@ -87,5 +86,9 @@ class PriceScale implements IPriceScale {
   @override
   void scrollByPixels(double pixelDelta) {
     // TODO: implement scrollByPixels
+  }
+  @override
+  void invalidate() {
+    // TODO: implement invalidate
   }
 }
