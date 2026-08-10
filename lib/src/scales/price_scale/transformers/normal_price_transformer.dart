@@ -6,12 +6,8 @@ class NormalPriceTransformer implements IPriceTransformer {
   const NormalPriceTransformer();
 
   @override
-  double toInternal(double price, BarPrice firstValue) {
-    return 0;
-  }
+  double toInternal(double price, BarPrice firstValue) => price;
 
   @override
-  double fromInternal(double internal, BarPrice firstValue) {
-    return 0;
-  }
+  double fromInternal(double internal, BarPrice firstValue) => internal;
 }

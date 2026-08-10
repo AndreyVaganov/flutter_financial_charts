@@ -7,11 +7,14 @@ class IndexedTo100PriceTransformer implements IPriceTransformer {
 
   @override
   double toInternal(double price, BarPrice firstValue) {
-    return 0;
+    final base = firstValue.close;
+    if (base == 0) return 100;
+    return (price / base) * 100;
   }
 
   @override
   double fromInternal(double internal, BarPrice firstValue) {
-    return 0;
+    final base = firstValue.close;
+    return (internal / 100) * base;
   }
 }

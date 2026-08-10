@@ -8,11 +8,14 @@ class PercentagePriceTransformer implements IPriceTransformer {
 
   @override
   double toInternal(double price, BarPrice firstValue) {
-    return 0;
+    final base = firstValue.close;
+    if (base == 0) return 0;
+    return (price / base - 1) * 100;
   }
 
   @override
   double fromInternal(double internal, BarPrice firstValue) {
-    return 0;
+    final base = firstValue.close;
+    return (internal / 100 + 1) * base;
   }
 }
