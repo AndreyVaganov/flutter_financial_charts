@@ -18,10 +18,20 @@ class PriceToCoordinateConverter {
   });
 
   double internalToCoordinate(double internal) {
-    return 0;
+    final span = range.length;
+    if (span == 0) return layout.topMargin;
+
+    final normalized = (internal - range.minValue) / span; // 0..1 снизу вверх
+    final position = invertScale ? normalized : 1 - normalized;
+    return layout.topMargin + position * layout.innerHeight;
   }
 
   double coordinateToInternal(double coordinate) {
-    return 0;
+    final inner = layout.innerHeight;
+    if (inner == 0) return range.minValue;
+
+    final position = (coordinate - layout.topMargin) / inner;
+    final normalized = invertScale ? position : 1 - position;
+    return range.minValue + normalized * range.length;
   }
 }
