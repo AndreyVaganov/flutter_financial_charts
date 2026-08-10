@@ -5,17 +5,35 @@ import '../../core/models/price_range.dart';
 import '../../core/models/range.dart';
 import '../../series/i_series.dart';
 import 'i_price_scale.dart';
+import 'price_range_calculator.dart';
 import 'price_scale_options.dart';
 import 'price_scale_sources.dart';
 import 'price_scale_state.dart';
 
 class PriceScale implements IPriceScale {
-  @override
-  String get id => "";
+  // @override
+  // final String id;
 
   // final PriceScaleState _state;
   // final PriceScaleSources _sources;
+  // final PriceRangeCalculator _rangeCalculator;
+  // final IPriceTransformerResolver _transformerResolver;
+  // final IPriceFormatter _formatter;
+  // final PixelToPriceOffset _pixelToPrice;
 
+  // PriceScale(
+  //   this.id,
+  //   PriceScaleOptions options, {
+  //   PriceScaleSources? sources,
+  //   this._rangeCalculator = const PriceRangeCalculator(),
+  //   this._transformerResolver = const PriceTransformerResolver(),
+  //   this._formatter = const DecimalPriceFormatter(),
+  //   this._pixelToPrice = const PixelToPriceOffset(),
+  // }) : _state = PriceScaleState(options),
+  //      _sources = sources ?? PriceScaleSources();
+
+  @override
+  String get id => "";
   @override
   double get height => 0;
 
